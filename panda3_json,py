@@ -1,0 +1,186 @@
+'''
+json (javascript object notation)
+
+it store data into object{}  form 
+{
+    (Key_Value pairs)
+    "name":"ram",
+    "age": 24,
+    "fruits":["apple", "banana", "orange"] (array ko lagi [])
+}
+'''
+
+import pandas as pd
+from io import StringIO
+
+#READ JSON FILE (convert into dataframe)
+'''
+dictionary_data= {
+    'name':'ram',
+    'age': 24,
+    'company':'microsoft',
+    'job_profile':[
+        {
+        'title1':'senior_manager',
+        'title2':'team leader',
+        'title3':'script writer'
+        }
+        ] #array []
+
+}
+
+j_data={
+    
+        "name":"ram",
+        "age":24,
+        "company":"microsoft",
+        "job_profile":[
+            {
+                "title1":"manager",
+                "title2":"team_leader",
+                "title3":"script_writer"
+         }
+        ]
+    
+    } 
+    
+
+j_datastr='{"name":"ram","age":24,"company":"microsoft","job_profile":[{"title1":"manager","title2":"team_leader","title3":"script_writer"}]}' #json string
+
+#json string ma dictionary convert garna '' haknu parxa ,vertically halda hudaina esari horizonatally halnu parxa
+
+print(type(j_data))
+print(type(j_datastr))
+
+data=pd.read_json(StringIO(j_datastr)) # Convert to DataFrame
+print(data)
+
+data=pd.read_json(StringIO(j_datastr),orient='records')
+print("orient-records:\n",data)
+
+data=pd.read_json(StringIO(j_datastr),orient="columns")
+print("orient-columns:\n",data)
+
+data=pd.read_json(StringIO(j_datastr),orient="index")
+print("orient-index:\n",data)
+
+'''
+#TO JSON (convert dataframe to json file)
+'''
+data=pd.DataFrame([['a','b','c'],['d','e','f'],['g','h','i']],index=['r1','r2','r3'],columns=['c1','c2','c3'])
+print(data)
+
+cf=data.to_json
+print("Into json:\n")
+print(cf)
+
+print("orient to records:\n")
+print(data.to_json(orient="records")) #yeha column key hunxa ani data value , in matrix form
+
+
+print("\norient to columns:\n")
+print(data.to_json(orient="columns"))  #yeha column lai main key ra tespaxi vitra row lai key ani tehi key ma data value
+
+print("\norient to index:\n")
+print(data.to_json(orient="index"))  #yeha thakkai mathi ko ulto , column ko thau ma row ra row ko thau ma column
+
+print("\norient to split:\n")
+print(data.to_json(orient="split")) #yeha row , column , data haru separate separate array ko form ma hunxa
+
+print("\norient to table:\n") #yeha table ko barema sabai jankari hunxa
+print(data.to_json(orient="table"))
+'''
+#READ FROM LINK
+'''
+r_data=pd.read_csv('https://archive.ics.uci.edu/ml/machine-learning-databases/wine/wine.data')
+c_data=r_data.head()
+print(c_data)
+print("\n")
+data=c_data.to_json(orient='index')
+print(data)
+'''
+
+#NORMALIZE 
+'''
+data={'e_name':'ram','e_age':24,'e_qualification':{'degree1':'bca','degree2':'mba'}} #dictionary
+f_data=[{'e_name':'ram','e_age':24,'e_qualification':{'degree1':'bca','degree2':'mba'}}] #list
+#print(type(f_data))
+
+#yeha list ra disctionary vaeko vaera directly dataframe ma convert gareko ho ,
+#pd.read_json garna lai file json string ma hunu parxa
+#normalize ma chai json use garna milxa
+
+
+d_frame=pd.DataFrame(f_data)
+print(d_frame)
+
+
+print(pd.json_normalize(f_data))
+'''
+
+#MAX-LEVEL
+'''
+employee_data = [
+    {
+        'name': 'John',
+        'personal_info': {
+            'age': 25,
+            'contact': {
+                'email': 'john@email.com',
+                'phone': {
+                    'mobile': '123-4567',
+                    'home': '987-6543'
+                }
+            }
+        },
+        'job': {
+            'title': 'Developer',
+            'department': 'IT'
+        }
+    }
+]
+
+#max-level vanna le , kati level (depth) samma jane,ho 
+print(pd.DataFrame(employee_data))#yeha sirf mathi ko upper key matra column ma hunxa , aru data ko rup ma hunxa 
+print(pd.json_normalize(employee_data))# yeha sabai key column ma hunxa,upper key.lowerkey gardai sabai key lai sametxa 
+print("/n max_level =0:\n")
+print(pd.json_normalize(employee_data,max_level=0)) #yo mathi ko normalization bina ko ho, level 0 mane ,upper key vahek 0 key na aune (eg: personal_info)
+print("/n max_level =1:\n")
+print(pd.json_normalize(employee_data,max_level=1)) #yeha upper key.1 step lower key hunxa (eg: personal_info.contanct)
+print("/n max_level =2:\n")
+print(pd.json_normalize(employee_data,max_level=2))#yeha u key.1 step l key.2 step l key (eg: personal_info.contanct.phone)
+print("/n max_level =3:\n")
+print(pd.json_normalize(employee_data,max_level=3)) #yeha u key .1 step l key.2 step l key .3step l key (eg: personal_info.contanct.phone.mobile)
+print("/n max_level =none:\n")
+print(pd.json_normalize(employee_data,max_level=None)) #yeha level = none vaneko , kunai pani leval chahidaina vanna le  normal normalize hunxa ,purai auxa 
+'''
+
+data = [
+    {
+        "state": "Florida",
+        "shortname": "FL",
+        "info": {"governor": "Rick Scott"},
+        "counties": [
+            {"name": "Dade", "population": 12345},
+            {"name": "Broward", "population": 40000},
+            {"name": "Palm Beach", "population": 60000},
+        ],
+    },
+    {
+        "state": "Ohio",
+        "shortname": "OH",
+        "info": {"governor": "John Kasich"},
+        "counties": [
+            {"name": "Summit", "population": 1234},
+            {"name": "Cuyahoga", "population": 1337},
+        ],
+    },
+]
+
+print(pd.DataFrame(data)) #upper key matra auxa
+print(pd.json_normalize(data)) #yeha normalize aru ma vayo tara teha [] yo bracket use gareko list ho , so tesma huna sakena
+print(pd.json_normalize(data,"counties")) #yeha data vitra counties lai acess gareko , ra yo normalize vayo kinaki yeha sidhai list lai acess vayo no nested list
+#mathi counties ko data ,table ko form ma show garxa
+print(pd.json_normalize(data,'counties',['state','shortname'])) #esko matlab counties sang sangai state ra shortname ko value pani dekhaiko
+#mathi le ke vanxa vane , counties sang sang state ra shortname lai meta ko rupma dekha , meta ho so jati pani counties ma esko value auxa , so yo repeat pani hunxa
+print(pd.json_normalize(data,'counties',['state','shortname',['info','governor']])) #yeha info vitra ko governor wala data nikalnu xa , tesaile bracket haleko ho

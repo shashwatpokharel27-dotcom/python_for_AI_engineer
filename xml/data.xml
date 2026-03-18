@@ -1,0 +1,18 @@
+<!-- data.xml -->
+<data>
+    <row>
+        <name>John</name>
+        <age>25</age>
+        <city>New York</city>
+    </row>
+    <row>
+        <name>Alice</name>
+        <age>30</age>
+        <city>London</city>
+    </row>
+    <row>
+        <name>Bob</name>
+        <age>35</age>
+        <city>Tokyo</city>
+    </row>
+</data>

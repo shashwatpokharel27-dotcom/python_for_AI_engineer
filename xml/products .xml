@@ -1,0 +1,18 @@
+<!-- products.xml -->
+<products>
+    <product id="1" category="electronics">
+        <name>Laptop</name>
+        <price>999.99</price>
+        <stock>15</stock>
+    </product>
+    <product id="2" category="electronics">
+        <name>Mouse</name>
+        <price>25.50</price>
+        <stock>50</stock>
+    </product>
+    <product id="3" category="books">
+        <name>Python Guide</name>
+        <price>45.00</price>
+        <stock>100</stock>
+    </product>
+</products>
